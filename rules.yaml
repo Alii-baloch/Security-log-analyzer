@@ -1,0 +1,37 @@
+rules:
+  - name: Root Login Attempt
+    severity: critical
+    match:
+      field: username
+      value: root
+      event_type: failed_login
+    threshold: 1
+    message: "Root login attempt detected from {ip}"
+
+  - name: After Hours Admin Access
+    severity: high
+    match:
+      field: username
+      value: admin
+      event_type: successful_login
+      hour_range: [22, 6]         # 10 PM to 6 AM
+    threshold: 1
+    message: "Admin login outside business hours from {ip}"
+
+  - name: Deploy Account Anomaly
+    severity: medium
+    match:
+      field: username
+      value: deploy
+      event_type: failed_login
+    threshold: 5
+    message: "Repeated failed logins for deploy account from {ip}"
+
+  - name: Git User Attack
+    severity: medium
+    match:
+      field: username
+      value: git
+      event_type: invalid_user
+    threshold: 3
+    message: "Invalid git user login attempts from {ip}"
