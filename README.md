@@ -126,6 +126,10 @@ python main.py analyze --file logs/samples/access.log --format apache --report j
 python main.py analyze --file logs/samples/auth.log --format ssh
 ```
 
+## 🌐 Company Website
+
+The repository root also contains a standalone, responsive website for a software and cybersecurity services company. Open `index.html` directly in a browser to preview it, or publish the static files (`index.html`, `styles.css`, and `script.js`) to a static web host. The site uses Nexora HS branding; add a contact address you control before publishing it for customers.
+
 ### 4. Real-time Monitoring
 
 ```bash
